@@ -1,0 +1,4 @@
+#Archivos temporales de python
+__pycache__/
+*.pyc
+*.pyo
