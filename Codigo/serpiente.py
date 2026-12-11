@@ -5,19 +5,19 @@ import pygame
 class Serpiente:
     #caracteristicas de la serpiente
     def __init__(self):
-        self.cuerpo = [    #cambio de self.x y y
+        self.cuerpo = [    #esta es una lista, pequeña, pero lo es
             [300,200]
         ]
-        self.velocidad_x = 20        #avance2
-        self.velocidad_y = 0        #avance2
+        self.velocidad_x = 20        
+        self.velocidad_y = 0        
         self.tamanio = 20                    
         self.color = (111, 78, 55)           #color café de la serpiente
 
-    #avance 2
+
     #movimiento de la serpiente en la ventana
     def mover(self):
 
-        cabeza_x = self.cuerpo[0][0] + self.velocidad_x
+        cabeza_x = self.cuerpo[0][0] + self.velocidad_x            #estamos llamando a la lista
         cabeza_y = self.cuerpo[0][1] + self.velocidad_y
 
         nueva_cabeza = [cabeza_x, cabeza_y]

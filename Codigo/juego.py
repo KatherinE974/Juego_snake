@@ -2,19 +2,27 @@
 
 import pygame
 from serpiente import Serpiente
-from comida import Comida           #avance 2
+from comida import Comida           
 
 NEGRO = (25, 25, 25)
 
 class Juego:
     def __init__(self, ventana):
         self.ventana = ventana
+        pygame.mixer.init()            #sonidos al comer y finalizar
+        self.sonido_comer = pygame.mixer.Sound("multimediaJuego/comerAudio.mp3")
+        self.sonido_gameover = pygame.mixer.Sound("multimediaJuego/gameOver.mp3")
+        
         self.ejecutando = True
-        self.iniciado = False                 #avance2
+        self.iniciado = False                 
         self.game_over = False
         self.serpiente = Serpiente()
-        self.comida = Comida()                #avance 2
-        self.puntos = 0
+        self.comida = Comida()                
+        self.estadisticas = {             #diccionario
+            "puntos": 0,
+            "nivel": 1,
+            "record": 0
+        }
         self.fuente = pygame.font.SysFont(
         None,
         30
@@ -23,7 +31,8 @@ class Juego:
     def reiniciar(self):
         self.serpiente = Serpiente()
         self.comida = Comida()
-        self.puntos = 0
+        self.estadisticas["puntos"] = 0            #llamado del diccionario
+        self.estadisticas["nivel"] = 1
         self.game_over = False
 
     def ejecutar(self):
@@ -96,7 +105,7 @@ class Juego:
                 if evento.type == pygame.QUIT:
                     self.ejecutando = False
 
-                #avance2
+                
                 if evento.type == pygame.KEYDOWN:
                     #movimiento por teclas hacia arriba
                     if (
@@ -138,6 +147,8 @@ class Juego:
                     cabeza[1] < 0 or
                     cabeza[1] >= 400
             ):
+                    self.sonido_gameover.play()        #aplicacion de sonido cuando se termina el juego
+                    pygame.time.delay(1000)
                     self.game_over = True
 
                 #aumentar tamaño serpiente con comida
@@ -145,10 +156,16 @@ class Juego:
                 cabeza[0] == self.comida.x and
                 cabeza[1] == self.comida.y
             ):
-                self.puntos += 1
+                self.sonido_comer.play()
+                self.estadisticas["puntos"] += 1
+                if self.estadisticas["puntos"] > self.estadisticas["record"]:                  #llamado del diccionario
+                    self.estadisticas["record"] = self.estadisticas["puntos"]
+                self.estadisticas["nivel"] = (
+                    self.estadisticas["puntos"] // 5
+                ) + 1
                 self.serpiente.crecer()
                 self.comida.generar()
-
+            
             self.ventana.pantalla.fill(NEGRO)
 
             self.serpiente.dibujar(
@@ -159,10 +176,10 @@ class Juego:
             )
 
             #puntaje al comer
-            texto = self.fuente.render(          #avance 2
-            f"Puntos: {self.puntos}",
-            True,
-            (255,255,255)
+            texto = self.fuente.render(
+                f"Puntos: {self.estadisticas['puntos']} Nivel: {self.estadisticas['nivel']} Record: {self.estadisticas['record']}",
+                True,
+                (255,255,255)
             )
             self.ventana.pantalla.blit(
                 texto,

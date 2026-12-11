@@ -13,9 +13,12 @@ class Comida:
         self.generar()
 
     def generar(self):
-
-        self.x = random.randint(0,29) * 20             #se movio
-        self.y = random.randint(0,19) * 20
+        self.posicion = (                #tupla
+            random.randint(0,29) * 20,
+            random.randint(0,19) * 20
+        )
+        self.x = self.posicion[0]         #llamado de la tupla
+        self.y = self.posicion[1]
 
     def dibujar(self, ventana):
 
