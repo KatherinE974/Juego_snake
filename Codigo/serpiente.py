@@ -47,3 +47,19 @@ class Serpiente:
                     self.tamanio
                 )
             )
+            #ponerle ojitos
+            cabeza = self.cuerpo[0]
+
+            pygame.draw.circle(
+                ventana,
+                (255,255,255),
+                (cabeza[0] + 6, cabeza[1] + 6),
+                2
+            )
+
+            pygame.draw.circle(
+                ventana,
+                (255,255,255),
+                (cabeza[0] + 14, cabeza[1] + 6),
+                2
+            )

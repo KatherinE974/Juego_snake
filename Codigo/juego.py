@@ -9,6 +9,17 @@ NEGRO = (25, 25, 25)
 class Juego:
     def __init__(self, ventana):
         self.ventana = ventana
+        self.fondo_menu = pygame.image.load(
+            "multimediaJuego/fondo3.jpg"
+        )
+
+        self.fondo_juego = pygame.image.load(
+            "multimediaJuego/fondo2.jpg"
+        )
+
+        self.fondo_gameover = pygame.image.load(
+            "multimediaJuego/fondoover.jpg"
+        )
         pygame.mixer.init()            #sonidos al comer y finalizar
         self.sonido_comer = pygame.mixer.Sound("multimediaJuego/comerAudio.mp3")
         self.sonido_gameover = pygame.mixer.Sound("multimediaJuego/gameOver.mp3")
@@ -40,33 +51,111 @@ class Juego:
         while self.ejecutando:
             #mostrar menu para jugar
             if not self.iniciado:
-                self.ventana.pantalla.fill(
-                    NEGRO
-                )
-                texto = self.fuente.render(
-                    "Presiona ENTER para iniciar",
-                    True,
-                    (255,255,255)
-                )
+
+                # Fondo
                 self.ventana.pantalla.blit(
-                    texto,
-                    (130,180)
+                    self.fondo_menu,
+                    (0,0)
                 )
+
+                # Titulo
+                titulo = self.fuente.render(
+                    "SNAKE GAME",
+                    True,
+                    (240,240,240)
+                )
+
+                # Lado izquierdo
+                controles = self.fuente.render(
+                    "CONTROLES",
+                    True,
+                    (220,220,220)
+                )
+
+                flechas1 = self.fuente.render(
+                    "Usa las flechas",
+                    True,
+                    (220,225,220)
+                )
+
+                flechas2 = self.fuente.render(
+                    "para mover la serpiente",
+                    True,
+                    (220,220,220)
+                )
+
+                # Lado derecho
+                listo = self.fuente.render(
+                    "¿Estas listo?",
+                    True,
+                    (220,220,220)
+                )
+
+                enter = self.fuente.render(
+                    "Presiona ENTER",
+                    True,
+                    (180,255,180)
+                )
+
+                # Mostrar textos
+                self.ventana.pantalla.blit(
+                    titulo,
+                    (220,80)
+                )
+
+                self.ventana.pantalla.blit(
+                    controles,
+                    (70,150)
+                )
+
+                self.ventana.pantalla.blit(
+                    flechas1,
+                    (70,190)
+                )
+
+                self.ventana.pantalla.blit(
+                    flechas2,
+                    (70,220)
+                )
+
+                self.ventana.pantalla.blit(
+                    listo,
+                    (360,180)
+                )
+
+                self.ventana.pantalla.blit(
+                    enter,
+                    (330,220)
+                )
+
+                # Linea divisora
+                pygame.draw.line(
+                    self.ventana.pantalla,
+                    (180,180,180),
+                    (300,130),
+                    (300,300),
+                    2
+                )
+
                 pygame.display.update()
 
                 for evento in pygame.event.get():
+
                     if evento.type == pygame.QUIT:
                         self.ejecutando = False
+
                     if evento.type == pygame.KEYDOWN:
 
                         if evento.key == pygame.K_RETURN:
                             self.iniciado = True
+
                 continue
 
             #game over o final del juego
             if self.game_over:
-                self.ventana.pantalla.fill(
-                    NEGRO
+                self.ventana.pantalla.blit(
+                    self.fondo_gameover,
+                    (0,0)
                 )
                 texto1 = self.fuente.render(
                     "GAME OVER",
@@ -166,8 +255,10 @@ class Juego:
                 self.serpiente.crecer()
                 self.comida.generar()
             
-            self.ventana.pantalla.fill(NEGRO)
-
+            self.ventana.pantalla.blit(
+                self.fondo_juego,
+                (0,0)
+            )
             self.serpiente.dibujar(
                 self.ventana.pantalla
             )
@@ -183,7 +274,7 @@ class Juego:
             )
             self.ventana.pantalla.blit(
                 texto,
-                (10,10)
+                (10,10),
             )
 
             pygame.display.update()

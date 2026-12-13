@@ -22,8 +22,12 @@ class Comida:
 
     def dibujar(self, ventana):
 
-        pygame.draw.rect(
+        pygame.draw.circle(         #redondo, para que parezca mas a una fruta
             ventana,
             self.color,
-            (self.x, self.y, self.tamanio, self.tamanio)
+            (
+                self.x + 10,
+                self.y + 10
+            ),
+            10
         )
